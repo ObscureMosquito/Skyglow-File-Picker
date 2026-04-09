@@ -159,3 +159,11 @@ After building, the script:
 
 - The library is built AND meant to work without Automatic Reference Counting.
 - The HTTP uploader is intentionally small and aimed at local import convenience, not large-file transfer or internet exposure, and is not exhaustively tested against common attacks or vulnerabilities (why would you expose this to the interntet anyways?).
+
+## Examples:
+
+<div style="white-space: nowrap; width: 100%" align="center">
+  <img src="./images/picker1.png" style="width: 32%">
+  <img src="./images/picker2.png" style="width: 32%">
+  <img src="./images/picker3.png" style="width: 32%">
+</div>

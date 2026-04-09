@@ -102,7 +102,7 @@
     _progressContainer.backgroundColor = [UIColor clearColor];
     [_bottomBar addSubview:_progressContainer];
 
-    _progressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleDefault];
+    _progressView = [[UIProgressView alloc] initWithProgressViewStyle:UIProgressViewStyleBar];
     _progressView.frame = CGRectZero;
     _progressView.autoresizingMask = UIViewAutoresizingFlexibleWidth;
     _progressView.progress = 0.0f;
@@ -110,11 +110,15 @@
 
     _percentLabel = [[UILabel alloc] initWithFrame:CGRectZero];
     _percentLabel.backgroundColor = [UIColor clearColor];
-    _percentLabel.textColor = [UIColor blackColor];
+    _percentLabel.textColor = [UIColor whiteColor];
     _percentLabel.font = [UIFont boldSystemFontOfSize:13.0f];
     _percentLabel.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
     _percentLabel.textAlignment = NSTextAlignmentRight;
     _percentLabel.text = @"0%";
+    if ([[[UIDevice currentDevice] systemVersion] floatValue] < 7.0f) {
+        _percentLabel.shadowColor = [UIColor colorWithWhite:0.0f alpha:0.5f];
+        _percentLabel.shadowOffset = CGSizeMake(0.0f, -1.0f);
+    }
     [_bottomBar addSubview:_percentLabel];
 
     [self _layoutProgressViews];
@@ -181,7 +185,6 @@
     CGRect bounds = _bottomBar.bounds;
     CGFloat sideInset = 10.0f;
     CGFloat gap = 8.0f;
-    CGFloat labelPadding = 8.0f;
     CGFloat minimumBarWidth = 60.0f;
     CGFloat availableWidth = bounds.size.width - (sideInset * 2.0f);
 
@@ -189,17 +192,9 @@
         availableWidth = 0.0f;
     }
 
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Wdeprecated-declarations"
-    CGSize percentSize = [_percentLabel.text sizeWithFont:_percentLabel.font];
-#pragma clang diagnostic pop
-
-    CGFloat percentWidth = percentSize.width + labelPadding;
+    CGFloat percentWidth = 36.0f;
     CGFloat maxPercentWidth = availableWidth * 0.35f;
 
-    if (percentWidth < 36.0f) {
-        percentWidth = 36.0f;
-    }
     if (maxPercentWidth > 0.0f && percentWidth > maxPercentWidth) {
         percentWidth = maxPercentWidth;
     }
@@ -212,7 +207,7 @@
     }
 
     CGFloat labelHeight = 20.0f;
-    CGFloat progressHeight = 10.0f;
+    CGFloat progressHeight = 9.0f;
     CGFloat labelY = floorf((bounds.size.height - labelHeight) * 0.5f);
     CGFloat progressY = floorf((bounds.size.height - progressHeight) * 0.5f);
 

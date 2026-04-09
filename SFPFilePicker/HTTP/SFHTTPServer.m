@@ -23,30 +23,20 @@
 static const char *SFHTTP_HTML =
     "<!DOCTYPE html>"
     "<html><head><meta charset='utf-8'>"
-    "<meta name='viewport' content='width=device-width,initial-scale=1'>"
     "<title>Skyglow File Upload</title>"
     "<style>"
-    "body{font-family:-apple-system,sans-serif;background:#1a1a2e;color:#e0e0e0;"
-    "display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}"
-    ".card{background:#16213e;border-radius:12px;padding:32px;width:90%%;max-width:400px;"
-    "box-shadow:0 8px 32px rgba(0,0,0,0.4)}"
-    "h1{margin:0 0 8px;font-size:22px;color:#e94560}"
-    ".dir{font-size:12px;color:#888;margin-bottom:24px;word-break:break-all}"
-    "label{display:block;margin-bottom:8px;font-size:14px;color:#a0a0c0}"
-    "input[type=file]{width:100%%;padding:10px;background:#0f3460;border:1px solid #e94560;"
-    "border-radius:6px;color:#e0e0e0;box-sizing:border-box;margin-bottom:20px}"
-    "button{width:100%%;padding:12px;background:#e94560;color:#fff;border:none;"
-    "border-radius:6px;font-size:16px;cursor:pointer}"
-    "button:hover{background:#c73652}"
+    "body{margin:20px;background:#eee;color:#111;font-family:Helvetica,Arial,sans-serif;font-size:16px}"
+    ".box{margin:0 auto;padding:12px;max-width:420px;background:#fff;border:1px solid #999}"
+    "h1{margin:0 0 12px;font-size:20px}"
+    ".dir{margin:0 0 12px;font-size:12px;color:#555;word-wrap:break-word}"
+    "input{margin:0 0 12px}"
     "</style></head><body>"
-    "<div class='card'>"
-    "<h1>Upload File</h1>"
-    "<div class='dir'>%s</div>"
-    "<form method='POST' action='/upload' enctype='multipart/form-data'>"
-    "<label>Choose a file to upload:</label>"
-    "<input type='file' name='file'>"
-    "<button type='submit'>Upload</button>"
-    "</form>"
+    "<div class='box'>"
+    "<h1>Skyglow Upload</h1>"
+    "<p class='dir'>%s</p>"
+    "<form action='/upload' method='POST' enctype='multipart/form-data'>"
+    "<p><input type='file' name='file'></p>"
+    "<p><input type='submit' value='Upload'></p>"
     "</div></body></html>";
 
 typedef struct {
@@ -578,13 +568,13 @@ static void sfhttp_handle_upload(int fd,
                                                                 static const char *successHtml =
                                                                     "<!DOCTYPE html><html><head><meta charset='utf-8'>"
                                                                     "<meta http-equiv='refresh' content='2;url=/'>"
-                                                                    "<style>body{font-family:-apple-system,sans-serif;background:#1a1a2e;"
-                                                                    "color:#e0e0e0;display:flex;justify-content:center;align-items:center;"
-                                                                    "min-height:100vh;margin:0}"
-                                                                    ".card{background:#16213e;border-radius:12px;padding:32px;text-align:center}"
-                                                                    "h2{color:#4caf50}</style></head><body>"
-                                                                    "<div class='card'><h2>&#10003; Upload successful!</h2>"
-                                                                    "<p>Redirecting back...</p></div></body></html>";
+                                                                    "<title>Upload Complete</title>"
+                                                                    "<style>body{margin:20px;background:#eee;color:#111;"
+                                                                    "font-family:Helvetica,Arial,sans-serif;font-size:16px}"
+                                                                    ".box{margin:0 auto;padding:12px;max-width:420px;background:#fff;"
+                                                                    "border:1px solid #999}</style></head><body>"
+                                                                    "<div class='box'><h1>Upload complete</h1>"
+                                                                    "<p>Returning to the upload form...</p></div></body></html>";
                                                                 sfhttp_success(fd, successHtml);
                                                             }
 

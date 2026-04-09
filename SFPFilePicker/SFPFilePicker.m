@@ -652,8 +652,7 @@ static UIColor *SFP_SymlinkTextColor(void) { return [UIColor colorWithRed:0.38f 
 
     if (_allowsHTTPUpload) {
         uploadBtn = [[UIBarButtonItem alloc]
-                     initWithTitle:@"Upload"
-                             style:UIBarButtonItemStyleBordered
+                     initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                             target:self
                             action:@selector(_uploadTapped)];
         items = [NSArray arrayWithObjects:uploadBtn, flexSpace, toggleBtn, nil];
