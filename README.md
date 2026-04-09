@@ -1,8 +1,10 @@
-# Skyglow File Picker
-
+<div align="center">
+<h1>Skyglow File Picker</h1>
+<br>
 Skyglow File Picker is a static UIKit library that functions like `UIDocumentPicker` now does, but pre iOS 8 devices. It gives you a browseable file picker and includes a lightweight HTTP upload view so users can import files from another device on the same network.
-
-Release ZIPs can be found on the [GitHub Releases](https://github.com/ObscureMosquito/Skyglow-File-Picker/releases) page.
+<br>
+<br>
+</div>
 
 ## What It Includes
 
@@ -14,14 +16,12 @@ Release ZIPs can be found on the [GitHub Releases](https://github.com/ObscureMos
 
 ## Installing
 
-The release ZIP produced by the build script contains:
+The [releases](https://github.com/ObscureMosquito/Skyglow-File-Picker/releases) ZIP produced by the build script contains:
 
 - `lib/SFPFilePicker.a`
 - `include/SFPFilePicker.h`
 
-Add these folders (extracted from the zip) to your project, copy the header into your include path, or reference it manually, and link against `UIKit` and `CoreGraphics`.
-
-The icons are compiled into `SFPFilePicker.a`, so the release zip does not need an asset folder or resource bundle.
+Add the root extracted folder to your project, copy the header into your include path, or reference it manually from where you use the API, and link against `UIKit` and `CoreGraphics`.
 
 ## Developer Guide
 
